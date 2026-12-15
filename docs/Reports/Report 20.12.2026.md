@@ -44,5 +44,5 @@ Potrzebna jest poprawa wizualna template “add\_recipe”. Do nauki pozostaje f
 8. **Materiały**
 
 GitHub: https\://github.com/Leoshirei/Jord  
-Screenshoty:   
-Dokumentacja:
+Screenshoty: https://github.com/Leoshirei/Jord/tree/main/docs/Jira%20screen   
+Dokumentacja: https://github.com/Leoshirei/Jord/tree/main/docs/Reports
