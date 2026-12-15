@@ -13,7 +13,7 @@ class User(models.Model):
 class Recipe(models.Model):
     food_img = models.ImageField
     name_food = models.CharField(max_length = 20)
-    description = models.CharField(max_length = 200)
+    description = models.TextField(max_length = 200)
     def __str__(self):
         return self.name_food
 
