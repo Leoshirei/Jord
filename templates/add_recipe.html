@@ -8,8 +8,40 @@
     <form method = 'POST'>
         {% csrf_token %}
         {{ form.as_p }}
-        {{ ingredients.as_p }}
+        <h2>Składniki</h2>
+        {{ ingredients.management_form }}
+        <div id = "ingredient_container">
+            {% for ingredient in ingredients %}
+                {{ ingredient.name_ingredient }}
+                {{ ingredient.quantity }}
+                {{ ingredient.unit }}
+            {% endfor %}
+        </div>
+        <button type = 'button', id = 'add_ingredient'>+ Dodaj składnik</button>
         <button type = 'submit'>Zapisz przepis</button>
+
+        <template id = 'empty_ingredients'>
+            <div class = 'ingredient_row'>
+                {{ ingredients.empty_form.name_ingredient }}
+                {{ ingredients.empty_form.quantity }}
+                {{ ingredients.empty_form.unit }}
+            </div>
+        </template>
     </form>
+    <script>
+        const button = document.getElementById('add_ingredient');
+        const container = document.getElementById('ingredient_container');
+        const template = document.getElementById('empty_ingredients');
+        const totalForms = document.getElementById('id_ingredients-TOTAL_FORMS');
+
+        button.addEventListener('click', function()
+        {
+            let index = parseInt(totalForms.value);
+            let html = template.innerHTML.replace(/__prefix__/g, index);
+            console.log(html)
+            container.insertAdjacentHTML('beforeend', html);
+            totalForms.value = index + 1;
+        });
+    </script>
     </body>
 </html>
