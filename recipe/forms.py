@@ -5,7 +5,7 @@ from .models import Recipe, Ingredients
 class RecipeForm(forms.ModelForm):
     class Meta:
         model = Recipe
-        fields = ["name_food", "description"]
+        fields = ["food_img", "name_food", "description"]
 class IngredientsForm(forms.ModelForm):
     class Meta:
         model = Ingredients

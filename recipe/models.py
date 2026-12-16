@@ -11,7 +11,7 @@ class User(models.Model):
         return self.name
 
 class Recipe(models.Model):
-    food_img = models.ImageField
+    food_img = models.ImageField(upload_to = "images/", blank = True, null = True)
     name_food = models.CharField(max_length = 20)
     description = models.TextField(max_length = 200)
     def __str__(self):

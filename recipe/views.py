@@ -8,7 +8,7 @@ def home_page(request):
 
 def add_recipe(request):
     if request.method == 'POST':
-        form = forms.RecipeForm(request.POST)
+        form = forms.RecipeForm(request.POST, request.FILES)
         ingredients = forms.IngredientsFormSet(request.POST, instance = form.instance, prefix = "ingredients")
         if form.is_valid() and ingredients.is_valid():
             with transaction.atomic():
