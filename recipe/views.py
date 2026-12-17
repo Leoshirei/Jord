@@ -18,7 +18,8 @@ def register_site(request):
             new_user = form.save()
             login(request, new_user)
             return redirect('home')
-    form = forms.RegisterForm
+    else:
+        form = forms.RegisterForm
     return render(request, '../templates/register_page.html', {"form": form})
 
 def login_page(request):
