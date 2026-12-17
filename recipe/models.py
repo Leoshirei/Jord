@@ -14,6 +14,7 @@ class Recipe(models.Model):
     food_img = models.ImageField(upload_to = "images/", blank = True, null = True)
     name_food = models.CharField(max_length = 20)
     description = models.TextField(max_length = 200)
+    owner = models.ForeignKey(User, on_delete = models.CASCADE, blank = True, null = True, related_name = "recipes")
     def __str__(self):
         return self.name_food
 
