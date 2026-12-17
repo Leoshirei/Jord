@@ -8,6 +8,7 @@ urlpatterns = [
     path('home/', views.home_page, name = "home"),
     path('add_recipe/', views.add_recipe, name = 'add_recipe'),
     path('list_recipe/', views.list_recipe, name = 'list_recipe'),
+    path('delete_recipe/<int:recipe_id>/', views.delete_recipe, name = 'delete_recipe'),
     path('register_page/', views.register_site, name = 'register_page'),
     path('login_page/', views.login_page, name = 'login_page'),
     path('logout/', views.logout_page, name = 'logout_page')

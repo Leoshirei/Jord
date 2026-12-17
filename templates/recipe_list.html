@@ -11,6 +11,10 @@
         {% for recipe in recipes %}
             <img src = "{{ recipe.food_img.url }}" alt = "{{ recipe.food_img }}" width = "200"> <br>
             {{ recipe.name_food }}<br><br>
+            <form method = "POST" action = "{% url 'delete_recipe' recipe.id %}">
+                {% csrf_token %}
+                <button type = "submit">Delete recipe</button><br>
+            </form>
         {% endfor %}
     </body>
 </html>

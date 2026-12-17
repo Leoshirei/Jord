@@ -1,5 +1,6 @@
 from django.db import transaction
-from django.shortcuts import render, redirect
+from django.db.models import Model
+from django.shortcuts import render, redirect, get_object_or_404
 from . import forms
 from .models import Recipe
 from django.contrib.auth import login, logout
@@ -67,3 +68,11 @@ def add_recipe(request):
 def list_recipe(request):
     recipes = Recipe.objects.filter(owner = request.user)
     return render (request, '../templates/recipe_list.html', {"recipes": recipes})
+
+@login_required
+def delete_recipe(request, recipe_id):
+    if request.method == 'POST':
+        recipe = get_object_or_404(Recipe.objects.filter(owner = request.user), id = recipe_id)
+        recipe.delete()
+        return redirect('list_recipe')
+    return redirect('list_recipe')
