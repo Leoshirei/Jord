@@ -5,8 +5,9 @@
     <title>Title</title>
 </head>
     <body>
-        <h1>Hello world!</h1>
+        <h1>Hello {{ username }}!</h1>
         <a href = "{% url 'add_recipe' %}"><button>Add recipe</button></a>
         <a href = "{% url 'list_recipe' %}"><button>Show recipes</button></a>
+        <a href = "{% url 'logout_page' %}"><button>Log Out</button></a>
     </body>
 </html>

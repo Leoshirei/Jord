@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Title</title>
 </head>
-<body>
-$END$
-</body>
+    <body>
+        <form method = "POST">
+            {% csrf_token %}
+            Username: {{ form.username }}<br>
+            Password: {{ form.password1 }}<br>
+            Password: {{ form.password2 }}<br>
+            <button type = "submit">Register Me</button>
+        </form>
+    </body>
 </html>

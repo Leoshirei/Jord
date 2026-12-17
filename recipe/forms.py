@@ -1,6 +1,16 @@
 from django import forms
 from django.forms import inlineformset_factory
 from .models import Recipe, Ingredients
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+
+# LOGIN AND REGISTER
+
+class RegisterForm(UserCreationForm):
+    pass
+
+class LoginForm(AuthenticationForm):
+    pass
+
 
 class RecipeForm(forms.ModelForm):
     class Meta:
