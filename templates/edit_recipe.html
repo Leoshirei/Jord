@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+    <body>
+     <form method = 'POST' enctype = 'multipart/form-data'>
+        {% csrf_token %}
+        {% if form.instance.food_img %}
+        <img id="image_preview" src="{{ form.instance.food_img.url }}" style="width: 200px; display: block;">
+        {% else %}
+            <img id="image_preview" src="" style="width: 200px; display: none;">
+        {% endif %}
+        {{ form.as_p }}
+        <h2>Składniki</h2>
+        {{ ingredients.management_form }}
+        <div id = "ingredient_container">
+        {% for ingredient in ingredients %}
+            {% for hidden in ingredient.hidden_fields %}
+                {{ hidden }}
+        {% endfor %}
+            {{ ingredient.name_ingredient }}
+            {{ ingredient.quantity }}
+            {{ ingredient.unit }}<br>
+        {% endfor %}
+        </div>
+        <button type = 'button' id = 'add_ingredient'>+ Dodaj składnik</button>
+        <button type = 'submit'>Zapisz przepis</button>
+
+        <template id = 'empty_ingredients'>
+            <div class = 'ingredient_row'>
+                {{ ingredients.empty_form.name_ingredient }}
+                {{ ingredients.empty_form.quantity }}
+                {{ ingredients.empty_form.unit }}
+            </div>
+        </template>
+    </form>
+    <script>
+        const button = document.getElementById('add_ingredient');
+        const container = document.getElementById('ingredient_container');
+        const template = document.getElementById('empty_ingredients');
+        const totalForms = document.getElementById('id_ingredients-TOTAL_FORMS');
+
+        const imageInput = document.getElementById('id_food_img');
+        const imagePreview = document.getElementById('image_preview');
+
+        console.log(imageInput);
+        console.log(imagePreview);
+
+        // Podgląd zdjęcia
+        imageInput.addEventListener('change', function() {
+
+            const file = this.files[0];
+
+            if (file) {
+                imagePreview.src = URL.createObjectURL(file);
+                imagePreview.style.display = 'block';
+            }
+
+        });
+
+        // Dodawanie składników
+        button.addEventListener('click', function() {
+
+            let index = parseInt(totalForms.value);
+            let html = template.innerHTML.replace(/__prefix__/g, index);
+
+            console.log(html);
+
+            container.insertAdjacentHTML('beforeend', html);
+            totalForms.value = index + 1;
+
+        });
+    </script>
+    </body>
+</html>

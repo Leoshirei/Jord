@@ -18,7 +18,8 @@ def register_site(request):
             new_user = form.save()
             login(request, new_user)
             return redirect('home')
-    form = forms.RegisterForm
+    else:
+        form = forms.RegisterForm
     return render(request, '../templates/register_page.html', {"form": form})
 
 def login_page(request):
@@ -76,3 +77,20 @@ def delete_recipe(request, recipe_id):
         recipe.delete()
         return redirect('list_recipe')
     return redirect('list_recipe')
+
+@login_required
+def edit_recipe(request, recipe_id):
+    recipe = get_object_or_404(Recipe.objects.filter(owner=request.user), id=recipe_id)
+    if request.method == 'POST':
+        form = forms.RecipeForm(request.POST, request.FILES, instance = recipe)
+        ingredients = forms.IngredientsFormSet(request.POST, instance=form.instance, prefix="ingredients")
+        if form.is_valid() and ingredients.is_valid():
+            with transaction.atomic():
+                form.save()
+                ingredients.instance = recipe
+                ingredients.save()
+            return redirect('list_recipe')
+    else:
+        form = forms.RecipeForm(instance = recipe)
+        ingredients = forms.IngredientsFormSet(instance = recipe, prefix = "ingredients")
+    return render(request, '../templates/edit_recipe.html', {'form': form, 'ingredients': ingredients})
