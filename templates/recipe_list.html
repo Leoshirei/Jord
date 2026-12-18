@@ -13,8 +13,9 @@
             {{ recipe.name_food }}<br><br>
             <form method = "POST" action = "{% url 'delete_recipe' recipe.id %}">
                 {% csrf_token %}
-                <button type = "submit">Delete recipe</button><br>
+                <button type = "submit">Delete recipe</button>
             </form>
+            <a href = "{% url 'edit_recipe' recipe.id%}"><button>Edit recipe</button></a>
         {% endfor %}
     </body>
 </html>
