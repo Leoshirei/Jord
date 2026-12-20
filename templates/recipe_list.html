@@ -16,6 +16,7 @@
                 <button type = "submit">Delete recipe</button>
             </form>
             <a href = "{% url 'edit_recipe' recipe.id%}"><button>Edit recipe</button></a>
+            <a href = "{% url 'details_recipe' recipe.id %}"><button>Show details</button></a>
         {% endfor %}
     </body>
 </html>

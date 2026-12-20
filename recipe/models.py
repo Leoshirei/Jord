@@ -23,7 +23,7 @@ class Ingredients(models.Model):
         ("sl", "łyżeczka"),
         ("ll", "łyżka")
     ]
-    recipe = models.ForeignKey(Recipe, on_delete = models.CASCADE, related_name = "Ingredients")
+    recipe = models.ForeignKey(Recipe, on_delete = models.CASCADE, related_name = "ingredients")
     name_ingredient = models.CharField(max_length = 50)
     quantity = models.FloatField()
     unit = models.CharField(max_length = 10, choices = UNITS, default = "g")

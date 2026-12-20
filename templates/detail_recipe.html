@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+    <body>
+        <img src = "{{ recipe.food_img.url }}" alt = "{{ recipe.name_food }}" style = "width: 200px; display: block;"><br>
+        Name: {{ recipe.name_food }}<br>
+        Description: {{ recipe.description }}<br>
+        {% for ingredient in ingredients %}
+            {{ ingredient.name_ingredient }}
+            {{ ingredient.quantity }}
+            {{ ingredient.unit }}<br>
+        {% endfor %}
+        <a href = "{% url 'list_recipe' %}"><button>Back</button></a>
+    </body>
+</html>
