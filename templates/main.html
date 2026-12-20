@@ -1,12 +1,24 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel = "stylesheet" href = "{% static 'styles/styles_landing_page.css' %}">
 </head>
     <body>
-        <h1>Hello in Jord!</h1>
-        <a href = "{% url 'register_page' %}"><button>Register Me</button></a>
-        <a href = "{% url 'login_page' %}"><button>Log in</button></a>
+        <div id = "hello_container">Hello in Jord!</div>
+        <div id = "main_container">
+            <a href = "{% url 'register_page' %}"><button class = "get_in_button">Register Me</button></a>
+            <a href = "{% url 'login_page' %}"><button class = "get_in_button">Log in</button></a>
+            <div id = "first_description">
+                <div class = "description">
+                    Hello in site about recipes inspired Nordic mitology!
+                </div>
+                <div class = "image_description">
+                    <img src = "{% static 'images/first_description.png' %}" alt = "first_description.png" class = "image_description">
+                </div>
+            </div>
+        </div>
     </body>
 </html>

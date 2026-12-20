@@ -1,0 +1,26 @@
+body
+{
+    background-color: darkolivegreen;
+}
+#hello_container
+{
+    font-size: 35px;
+}
+.get_in_button
+{
+    margin: 10px 25px 10px 25px;
+    width: 150px;
+    height: 25px;
+    font-size: 15px;
+    border: none;
+    border-radius: 2px;
+}
+.image_description
+{
+    width: 250px;
+    height: 250px;
+}
+.get_in_button:hover
+{
+    background: darkgray;
+}
