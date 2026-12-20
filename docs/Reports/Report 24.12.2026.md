@@ -13,7 +13,7 @@ Implement basic functionality like delete, edit, show details of the recipe.
 
 3. **Problems and solutions**
 
-| Problem | Przyczyna | Solution |
+| Problem | Cause | Solution |
 | :---- | :---- | :---- |
 | Get recipe image | Don’t know how to get source of the image | Read documentation of Django framework |
 | Get recipe ingredients and put it to the template | Forget how object works | Review Python OOP and Django ORM  |
