@@ -6,7 +6,6 @@
 </head>
     <body>
         <a href = "{% url 'add_recipe' %}"><button>Add recipe</button></a>
-        <a href = "{% url 'list_recipe' %}"><button>Show recipes</button></a>
         <a href = "{% url 'home' %}"><button>Home</button></a><br>
         {% for recipe in recipes %}
             <img src = "{{ recipe.food_img.url }}" alt = "{{ recipe.food_img }}" width = "200"> <br>
