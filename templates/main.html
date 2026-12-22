@@ -1,12 +1,58 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel = "stylesheet" href = "{% static 'styles/styles_landing_page.css' %}">
 </head>
     <body>
-        <h1>Hello in Jord!</h1>
-        <a href = "{% url 'register_page' %}"><button>Register Me</button></a>
-        <a href = "{% url 'login_page' %}"><button>Log in</button></a>
+        <div id = "header">Hello in Jord!</div>
+        <div id = "main_container">
+            <div id = "buttons">
+                <a href = "{% url 'register_page' %}"><button class = "get_in_button">Register Me</button></a>
+                <a href = "{% url 'login_page' %}"><button class = "get_in_button">Log in</button></a>
+            </div>
+            <div class = "panel">
+                <div class = "description">
+                    <div class = "heade_description">
+                    Recipes
+                    </div>
+                    <div class = "description_main">
+                        lorem ipsum dolor sit amet consectetur adipiscing elit fugiat in sit ducimus sunt dolore quod at imperdiet dolor quidem consequat in sed ut elit aute id sunt qui molestias qui maxime id corrupti quo consectetur
+                    </div>
+                </div>
+                <div class = "image_description">
+                    <img src = "{% static 'images/first_description.png' %}" alt = "first_description.png" class = "image_description_right">
+                </div>
+            </div>
+            <div class = "panel">
+                <div class = "image_description">
+                    <img src = "{% static 'images/second_description.png' %}" alt = "second_description.png" class = "image_description_right">
+                </div>
+
+                <div class = "description">
+                    <div class = "heade_description">
+                    This is your book
+                    </div>
+                    <div class = "description_main">
+                        lorem ipsum dolor sit amet consectetur adipiscing elit fugiat in sit ducimus sunt dolore quod at imperdiet dolor quidem consequat in sed ut elit aute id sunt qui molestias qui maxime id corrupti quo consectetur
+                    </div>
+                </div>
+            </div>
+            <div class = "panel">
+                <div class = "description">
+                    <div class = "heade_description">
+                    About us
+                    </div>
+                    <div class = "description_main">
+                        lorem ipsum dolor sit amet consectetur adipiscing elit fugiat in sit ducimus sunt dolore quod at imperdiet dolor quidem consequat in sed ut elit aute id sunt qui molestias qui maxime id corrupti quo consectetur
+                    </div>
+                </div>
+                <div class = "image_description">
+                    <img src = "{% static 'images/third_description.png' %}" alt = "third_description.png" class = "image_description_right">
+                </div>
+            </div>
+        </div>
     </body>
 </html>

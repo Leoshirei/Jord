@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap');
+
+body
+{
+    background-image: url("../images/background_image_main.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: rgb(241, 232, 210);
+    font-family: 'Cormorant Garamond', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+}
+#header
+{
+    font-size: 40px;
+    text-align: center;
+    margin: 15px;
+    padding: 5px;
+}
+#buttons
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin: 15px;
+    padding: 5px;
+}
+.panel
+{
+    background: rgba(220, 230, 210, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    margin: 15px;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+.description
+{
+    color: rgb(241, 232, 210);
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    height: 310px;
+    margin: 20px;
+    padding: 10px;
+    font-size: 30px;
+    text-align: center;
+    align-items: center;
+}
+.image_description
+{
+    width: 50%;
+    height: 310px;
+    border-radius: 20px;
+    margin: 20px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+}
+.image_description_right
+{
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    -webkit-mask-image: radial-gradient(
+        ellipse,
+        black 65%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse,
+        black 65%,
+        transparent 100%
+    );
+}
+.get_in_button
+{
+    margin: 10px 25px 10px 25px;
+    width: 200px;
+    height: 35px;
+    font-size: 15px;
+    background-color: #493B2C;
+    color: #F1E8D2;
+    border: 1px solid rgba(241, 232, 210, 0.5);
+    border-radius: 20px;
+    transition: 0.2s ease;
+}
+.get_in_button:hover {
+    background-color: #3D6245;
+    cursor: pointer;
+}
