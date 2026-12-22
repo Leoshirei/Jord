@@ -14,12 +14,12 @@ The project is also an opportunity to develop practical skills in backend develo
 
 ## Planned Features
 
-- [ ] Create, edit and delete recipes
+- [x] Create, edit and delete recipes
 - [ ] Organize recipes into categories
-- [ ] Manage ingredients and their quantities
+- [x] Manage ingredients and their quantities
 - [ ] Create and manage shopping lists
 - [ ] Add recipe ingredients directly to a shopping list
-- [ ] User authentication and personal accounts
+- [x] User authentication and personal accounts
 - [ ] Save favorite recipes
 
 ## Tech Stack
