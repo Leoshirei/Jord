@@ -11,13 +11,24 @@ body
     font-family: 'Cormorant Garamond', sans-serif;
     font-weight: 500;
     font-style: normal;
+    justify-items: center;
 }
 #header
 {
+    background-image: url("../images/button_background_book.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 500px;
+    height: 125px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-size: 40px;
     text-align: center;
     margin: 15px;
-    padding: 5px;
+    padding: 10px;
+    color: #493323;
 }
 #buttons
 {
