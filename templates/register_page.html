@@ -1,16 +1,31 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel = "stylesheet" href = "{% static 'styles/styles_register_page.css' %}">
 </head>
     <body>
-        <form method = "POST">
-            {% csrf_token %}
-            Username: {{ form.username }}<br>
-            Password: {{ form.password1 }}<br>
-            Password: {{ form.password2 }}<br>
-            <button type = "submit">Register Me</button>
-        </form>
+        <div id = "main_container">
+            <div id = "main_menu">
+                <div class = "contents_buttons">Content</div>
+                <div class = "contents_buttons"><a href = "{% url 'main' %}">Main page</a></div>
+                <div class = "contents_buttons"><a href = "{% url 'login_page' %}">Log in</a></div>
+            </div>
+            <form method = "POST">
+                {% csrf_token %}
+                <div id = "login_form">
+                    <div id = "image_action"></div>
+                    <div class = "user_name_tab">Username:</div>
+                    <div class = "user_inputs">{{ form.username }}</div>
+                    <div class = "user_name_tab">Password: </div>
+                    <div class = "user_inputs">{{ form.password1 }}</div>
+                    <div class = "user_name_tab">Password again: </div>
+                    <div class = "user_inputs">{{ form.password2 }}</div>
+                    <div class = "button"><button type = "submit" class = "get_in_button">Log In</button></div>
+                </div>
+            </form>
+        </div>
     </body>
 </html>
