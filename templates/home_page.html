@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <link rel = "stylesheet" href = "{% static '/styles/styles_account_home.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
     <body>
         <a href = "{% url 'logout_page' %}"><div id = "logout_user">Log Out</div></a>
@@ -47,10 +48,6 @@
             </a>
         </div>
         <div id = "second_main_container">
-            <div id = "recent_recipes">
-                <div class = "recipe_panel">recipe first</div>
-                <div class = "recipe_panel">recipe second</div>
-            </div>
             <div id = "date_recipes">
                 <div class = "date_section">
                     Day and Time
@@ -59,6 +56,10 @@
                     <div id = "date" ></div>
                     <div id = "time"></div>
                 </div>
+            </div>
+            <div id = "recent_recipes">
+                <div class = "recipe_panel">recipe first</div>
+                <div class = "recipe_panel">recipe second</div>
             </div>
         </div>
         <footer>
