@@ -1,13 +1,75 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel = "stylesheet" href = "{% static '/styles/styles_account_home.css' %}">
 </head>
     <body>
-        <h1>Hello {{ username }}!</h1>
-        <a href = "{% url 'add_recipe' %}"><button>Add recipe</button></a>
-        <a href = "{% url 'list_recipe' %}"><button>Show recipes</button></a>
-        <a href = "{% url 'logout_page' %}"><button>Log Out</button></a>
+        <a href = "{% url 'logout_page' %}"><div id = "logout_user">Log Out</div></a>
+        <div id = "logo">
+            <img src = "{% static '/images/logo.png' %}" id = "logo_image">
+        </div>
+        <div id = "hello_container">
+            <div id = "hello_user">Hello {{ username }}!</div>
+        </div>
+        <div id = "main_container">
+            <a href = "{% url 'add_recipe' %}">
+                <div class = "nav_button">
+                    <div class = "symbol_nav_button">
+                        <img src = "{% static '/images/plus.png' %}" alt = "Plus.png" id = "symbol_nav_button_id">
+                    </div>
+                    <div class = "desc_nav_button">
+                        Add Recipe
+                    </div>
+                </div>
+            </a>
+            <a href = "{% url 'list_recipe' %}">
+                <div class = "nav_button">
+                    <div class = "symbol_nav_button">
+                        <img src = "{% static '/images/list.png' %}" alt = "List.png" id = "symbol_nav_button_id">
+                    </div>
+                    <div class = "desc_nav_button">
+                        Show Recipes
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div id = "second_main_container">
+            <div id = "recent_recipes">
+                <div class = "recipe_panel">recipe first</div>
+                <div class = "recipe_panel">recipe second</div>
+            </div>
+            <div id = "date_recipes">
+                <div class = "date_section">
+                    Day and Time
+                </div>
+                <div class = "date_section">
+                    <div id = "date" ></div>
+                    <div id = "time"></div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            © 2026 Jord · Inspired by Nordic mythology
+        </footer>
+        <script>
+            const date = new Date()
+            let days = date.getDate()
+            let months = date.getMonth() + 1
+            let years = date.getFullYear()
+            document.getElementById("date").innerHTML = days + "." + months + "." + years
+            setInterval(() =>
+            {
+            let date = new Date();
+
+            let hours = String(date.getHours()).padStart(2, "0");
+            let minutes = String(date.getMinutes()).padStart(2, "0");
+            let seconds = String(date.getSeconds()).padStart(2, "0");
+
+            document.getElementById("time").textContent = `${hours}:${minutes}:${seconds}`;
+            }, 1000);
+        </script>
     </body>
 </html>
