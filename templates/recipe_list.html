@@ -5,20 +5,79 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <link rel = "stylesheet" href = "{% static '/styles/styles_recipe_list.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
     <body>
-        <a href = "{% url 'add_recipe' %}"><button>Add recipe</button></a>
-        <a href = "{% url 'home' %}"><button>Home</button></a><br>
-        {% for recipe in recipes %}
-            <img src = "{{ recipe.food_img.url }}" alt = "{{ recipe.food_img }}" width = "200"> <br>
-            {{ recipe.name_food }}<br><br>
-            <form method = "POST" action = "{% url 'delete_recipe' recipe.id %}">
-                {% load static %}{% csrf_token %}
+        <a href = "{% url 'logout_page' %}"><div id = "logout_user">Log Out</div></a>
+        <div id = "logo">
+            <img src = "{% static '/images/logo.png' %}" id = "logo_image">
+        </div>
+        <div id = "main_container">
+            <a href = "{% url 'add_recipe' %}">
+                <div class = "nav_button">
+                    <div class = "symbol_nav_button">
+                        <img src = "{% static '/images/plus.png' %}" alt = "Plus.png" id = "symbol_nav_button_id">
+                    </div>
+                    <div class = "desc_nav_button">
+                        Add Recipe
+                    </div>
+                </div>
+            </a>
+            <a href = "{% url 'list_recipe' %}">
+                <div class = "nav_button">
+                    <div class = "symbol_nav_button">
+                        <img src = "{% static '/images/list.png' %}" alt = "List.png" id = "symbol_nav_button_id">
+                    </div>
+                    <div class = "desc_nav_button">
+                        Show Recipes
+                    </div>
+                </div>
+            </a>
+            <a href = "{% url 'home' %}">
+                <div class = "nav_button">
+                    <div class = "symbol_nav_button">
+                        <img src = "{% static '/images/home.png' %}" alt = "Home.png" id = "symbol_nav_button_id">
+                    </div>
+                    <div class = "desc_nav_button">
+                        Go to home
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div id = "second_main_container">
+            {% for recipe in recipes %}
+                <div class = "recipe_panel">
+                    <div class = "recipe_name">
+                        {{ recipe.name_food }}
+                    </div>
+                    <div class = "food_image_c">
+                        <img src = "{{ recipe.food_img.url }}" alt = "{{ recipe.food_img }}" class = "food_image">
+                    </div>
 
-                <button type = "submit">Delete recipe</button>
-            </form>
-            <a href = "{% url 'edit_recipe' recipe.id%}"><button>Edit recipe</button></a>
-            <a href = "{% url 'details_recipe' recipe.id %}"><button>Show details</button></a>
-        {% endfor %}
+                    <a href = "{% url 'edit_recipe' recipe.id%}">
+                        <div class = "edit_recipe_c">
+                            Edit recipe
+                        </div>
+                    </a>
+                    <a href = "{% url 'details_recipe' recipe.id %}">
+                        <div class = "details_recipe_c">
+                            Show details
+                        </div>
+                    </a>
+                    <div class = "delete_recipe_form">
+                        <form method = "POST" action = "{% url 'delete_recipe' recipe.id %}">
+                            {% csrf_token %}
+                            <button type = "submit" class = "delete_recipe">
+                                <img src = "{% static '/images/trash.png' %}" alt = "trash.png" class = "img_form_c">
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <footer>
+            © 2026 Jord · Inspired by Nordic mythology
+        </footer>
     </body>
 </html>
