@@ -1,34 +1,80 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel = "stylesheet" href = "{% static 'styles/styles_add_recipe.css' %}">
 </head>
     <body>
-    <form method = 'POST' enctype = 'multipart/form-data'>
-        {% csrf_token %}
-        <img id = "image_preview" src = "" style = "width: 200px; display: none;">
-        {{ form.as_p }}
-        <h2>Składniki</h2>
-        {{ ingredients.management_form }}
-        <div id = "ingredient_container">
-            {% for ingredient in ingredients %}
-                {{ ingredient.name_ingredient }}
-                {{ ingredient.quantity }}
-                {{ ingredient.unit }}
-            {% endfor %}
+     <a href = "{% url 'logout_page' %}"><div id = "logout_user">Log Out</div></a>
+    <div id = "logo">
+        <img src = "{% static '/images/logo.png' %}" id = "logo_image">
+    </div>
+    <div id = "main_container">
+            <a href = "{% url 'add_recipe' %}">
+                <div class = "nav_button">
+                    <div class = "symbol_nav_button">
+                        <img src = "{% static '/images/plus.png' %}" alt = "Plus.png" id = "symbol_nav_button_id">
+                    </div>
+                    <div class = "desc_nav_button">
+                        Add Recipe
+                    </div>
+                </div>
+            </a>
+            <a href = "{% url 'list_recipe' %}">
+                <div class = "nav_button">
+                    <div class = "symbol_nav_button">
+                        <img src = "{% static '/images/list.png' %}" alt = "List.png" id = "symbol_nav_button_id">
+                    </div>
+                    <div class = "desc_nav_button">
+                        Show Recipes
+                    </div>
+                </div>
+            </a>
+             <a href = "{% url 'home' %}">
+                <div class = "nav_button">
+                    <div class = "symbol_nav_button">
+                        <img src = "{% static '/images/home.png' %}" alt = "Home.png" id = "symbol_nav_button_id">
+                    </div>
+                    <div class = "desc_nav_button">
+                        Go to home
+                    </div>
+                </div>
+            </a>
         </div>
-        <button type = 'button' id = 'add_ingredient'>+ Dodaj składnik</button>
-        <button type = 'submit'>Zapisz przepis</button>
-
-        <template id = 'empty_ingredients'>
-            <div class = 'ingredient_row'>
-                {{ ingredients.empty_form.name_ingredient }}
-                {{ ingredients.empty_form.quantity }}
-                {{ ingredients.empty_form.unit }}
+    <div id = "second_main_container">
+        <form method = 'POST' enctype = 'multipart/form-data'>
+            {% csrf_token %}
+            <div class = "image_preview">
+                <img id = "image_preview" src = "" style = "width: 200px; display: none;">
             </div>
-        </template>
-    </form>
+            <div class = "form_style">
+                Image: {{ form.food_img }}
+                Food name: {{ form.name_food }}
+                Description: {{ form.description }}
+            </div>
+            <h2>Składniki</h2>
+            {{ ingredients.management_form }}
+            <div id = "ingredient_container">
+                {% for ingredient in ingredients %}
+                    {{ ingredient.name_ingredient }}
+                    {{ ingredient.quantity }}
+                    {{ ingredient.unit }}
+                {% endfor %}
+            </div>
+            <button type = 'button' id = 'add_ingredient'>+ Dodaj składnik</button>
+            <button type = 'submit'>Zapisz przepis</button>
+
+            <template id = 'empty_ingredients'>
+                <div class = 'ingredient_row'>
+                    {{ ingredients.empty_form.name_ingredient }}
+                    {{ ingredients.empty_form.quantity }}
+                    {{ ingredients.empty_form.unit }}
+                </div>
+            </template>
+        </form>
+    </div>
     <script>
         const button = document.getElementById('add_ingredient');
         const container = document.getElementById('ingredient_container');
