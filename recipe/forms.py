@@ -16,6 +16,11 @@ class RecipeForm(forms.ModelForm):
     class Meta:
         model = Recipe
         fields = ["food_img", "name_food", "description"]
+        widgets = {
+            'food_img': forms.ClearableFileInput(attrs={
+                'class': 'image_upload'
+            })
+        }
 class IngredientsForm(forms.ModelForm):
     class Meta:
         model = Ingredients

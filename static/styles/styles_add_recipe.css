@@ -88,15 +88,209 @@ body
 }
 .image_preview
 {
-    border: solid 2px red;
     border-radius: 30px;
     width: 200px;
     height: 200px;
+    margin: 10px;
+    padding: 5px;
 }
-.form_style
+.form_img_name
 {
-    border: solid 2px green;
-    width: 400px;
+    width: 70%;
+    background-color: #E8EFF2;
+    align-content: center;
+    justify-items: center;
+    margin: 10px;
+    padding: 5px;
+    border-radius: 30px;
+}
+.form_desc
+{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 30px;
+    margin: 10px;
+    padding: 5px;
+    justify-content: center;
+    align-items: center;
+}
+#left_main_side
+{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    border-radius: 30px;
+    margin: 10px;
+    padding: 5px;
+}
+#img_food_name_left
+{
+    display: flex;
+    flex-direction: row;
+}
+#id_name_food, .food_content
+{
+    font-family: 'Cormorant Garamond', sans-serif;
+    width: 300px;
+    height: 25px;
+    font-size: 25px;
+    font-weight: 500;
+    border-radius: 10px;
+    border: none;
+    padding: 5px;
+}
+#id_name_food
+{
+    border: solid 2px #263746;
+}
+.food_title
+{
+    font-size: 30px;
+    font-weight: 600;
+    margin: 10px;
+    padding: 5px;
+}
+.image_content
+{
+    margin: 40px;
+    font-family: 'Cormorant Garamond', sans-serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+.image_upload
+{
+    display: none;
+}
+.custom_upload
+{
+    padding: 8px 14px;
+    background-color: #263746;
+    color: #F5F7F7;
+    cursor: pointer;
+    border: solid 2px #263746;
+    border-radius: 5px;
+    transition: background-color 500ms;
+}
+.custom_upload:hover
+{
+    background-color: #F5F7F7;
+    color: #263746;
+    border: solid 2px #263746;
+}
+.ingredients_panel
+{
+    background-color: #E8EFF2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: 600;
+    margin: 10px;
+    padding: 5px;
+    border-radius: 30px;
+}
+.ingredient_row
+{
+    display: flex;
+    flex-direction: row;
+    font-size: 30px;
+}
+.ingredient_title
+{
+    margin: 10px;
+    padding: 5px;
+}
+.ingredient_name_form input, .ingredient_quantity_form input, .ingredient_unit_form select
+{
+    width: 200px;
+    font-family: 'Cormorant Garamond', sans-serif;
+    margin: 5px;
+    padding: 5px;
+    font-size: 17px;
+    border-radius: 10px;
+    border: solid 2px #263746;
+    text-align: center;
+}
+.ingredient_unit_form option
+{
+    border-radius: 10px;
+    background-color: #263746;
+    color: #F5F7F7;
+    font-size: 17px;
+}
+.ingredient_unit_form select:focus
+{
+    background-color: #263746;
+    color: #F5F7F7;
+}
+#add_ingredient
+{
+    font-family: 'Cormorant Garamond', sans-serif;
+    font-size: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 5px;
+    padding: 5px;
+    background-color: #263746;
+    color: #F5F7F7;
+    cursor: pointer;
+    border: solid 2px #263746;
+    border-radius: 5px;
+    transition: background-color 500ms;
+}
+#add_ingredient:hover
+{
+    background-color: #F5F7F7;
+    color: #263746;
+    border: solid 2px #263746;
+}
+.desc_name
+{
+    font-size: 30px;
+    font-weight: 600;
+    margin: 10px;
+    padding: 5px;
+}
+#id_description, .desc_content
+{
+    resize: none;
+    border-radius: 30px;
+    width: 95%;
+    padding: 20px;
+    font-family: 'Cormorant Garamond', sans-serif;
+    font-size: 20px;
+}
+#id_description
+{
+    border: solid 2px #263746;
+    background-color: #F5F7F7;
+}
+#save_button_form button
+{
+    font-family: 'Cormorant Garamond', sans-serif;
+    font-size: 23px;
+    padding: 8px 14px;
+    background-color: #263746;
+    color: #F5F7F7;
+    cursor: pointer;
+    border: solid 2px #263746;
+    border-radius: 5px;
+    transition: background-color 500ms;
+}
+#save_button_form button:hover
+{
+    background-color: #F5F7F7;
+    color: #263746;
+}
+
+textarea:focus, input:focus
+{
+    outline: none;
 }
 a
 {
@@ -109,13 +303,111 @@ footer
     font-size: 14px;
     padding: 20px;
 }
-@media (max-width: 768px) {
-    #main_container
-    {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        padding: 5px;
+@media (max-width: 768px)
+{
+    #main_container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 5px;
+    box-sizing: border-box;
+    }
+    #main_container a {
+        min-width: 0;
+    }
+    .nav_button {
+        width: 100%;
+        height: 90px;
+        margin: 0;
+        padding: 10px;
         box-sizing: border-box;
+        font-size: 22px;
+    }
+    #second_main_container form
+    {
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+    }
+    #left_main_side
+    {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+    }
+    #img_food_name_left
+    {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    .image_preview, .form_img_name, .ingredients_panel
+    {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-sizing: border-box;
+        margin: 10px 0;
+        padding: 10px;
+    }
+    .food_title, .image_content
+    {
+        display:flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .food_content
+    {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+    .image_content
+    {
+        min-width: 300px;
+    }
+    .ingredients_panel
+    {
+        width: 100%;
+    }
+    #ingredient_container
+    {
+        width: 100%;
+    }
+    .ingredient_row
+    {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    .ingredient_name_form input, .ingredient_quantity_form input
+    {
+        width: 95px;
+    }
+    .ingredient_unit_form select
+    {
+        width: 75px;
+    }
+    .form_desc
+    {
+        align-items: center;
+        width: 100%;
+        margin: 0;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+    .desc_content
+    {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0;
+    }
+    #id_description
+    {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 20px;
     }
 }

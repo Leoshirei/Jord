@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <link rel = "stylesheet" href = "{% static 'styles/styles_add_recipe.css' %}">
+    <meta name = "viewport" content = "width=width-device, initial-scale=1.0">
 </head>
     <body>
      <a href = "{% url 'logout_page' %}"><div id = "logout_user">Log Out</div></a>
@@ -46,33 +47,82 @@
     <div id = "second_main_container">
         <form method = 'POST' enctype = 'multipart/form-data'>
             {% csrf_token %}
-            <div class = "image_preview">
-                <img id = "image_preview" src = "" style = "width: 200px; display: none;">
-            </div>
-            <div class = "form_style">
-                Image: {{ form.food_img }}
-                Food name: {{ form.name_food }}
-                Description: {{ form.description }}
-            </div>
-            <h2>Składniki</h2>
-            {{ ingredients.management_form }}
-            <div id = "ingredient_container">
-                {% for ingredient in ingredients %}
-                    {{ ingredient.name_ingredient }}
-                    {{ ingredient.quantity }}
-                    {{ ingredient.unit }}
-                {% endfor %}
-            </div>
-            <button type = 'button' id = 'add_ingredient'>+ Dodaj składnik</button>
-            <button type = 'submit'>Zapisz przepis</button>
-
-            <template id = 'empty_ingredients'>
-                <div class = 'ingredient_row'>
-                    {{ ingredients.empty_form.name_ingredient }}
-                    {{ ingredients.empty_form.quantity }}
-                    {{ ingredients.empty_form.unit }}
+            <div id = "left_main_side">
+                <div id = "img_food_name_left">
+                    <div class = "image_preview">
+                        <img id = "image_preview" src = "" style = "width: 200px; display: none; border-radius: 30px;">
+                    </div>
+                    <div class = "form_img_name">
+                        <div class = "food_title">
+                            Food name:
+                        </div>
+                        <div class = "food_content">
+                            {{ form.name_food }}
+                        </div>
+                        <div class = "image_content">
+                            <label for = "{{ form.food_img.id_for_label }}" class = "custom_upload">
+                                Add Image
+                            </label>
+                            {{ form.food_img }}
+                        </div>
+                    </div>
                 </div>
-            </template>
+                <div class = "ingredients_panel">
+                    <div class = "ingredient_title">
+                        Ingredients:
+                    </div>
+                        {{ ingredients.management_form }}
+                        <div id = "ingredient_container">
+                            {% for ingredient in ingredients %}
+                                <div class="ingredient_row">
+                                    <div class = "ingredient_name_form">
+                                        {{ ingredient.name_ingredient }}
+                                    </div>
+                                    <div class = "ingredient_quantity_form">
+                                        {{ ingredient.quantity }}
+                                    </div>
+                                    <div class = "ingredient_unit_form">
+                                        {{ ingredient.unit }}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    <button type = 'button' id = 'add_ingredient'>
+                        <div class = "plus_img_form">
+                            <img src = "{% static 'images/plus.png' %}" class = "plus_img_form" style = "width: 20px; margin-top: 5px; margin-right: 5px;">
+                        </div>
+                        <div class = "add_text_form">
+                            Add ingredient
+                        </div>
+                    </button>
+                </div>
+
+
+                <template id = 'empty_ingredients'>
+                    <div class = 'ingredient_row'>
+                        <div class = "ingredient_name_form">
+                            {{ ingredients.empty_form.name_ingredient }}
+                        </div>
+                        <div class = "ingredient_quantity_form">
+                            {{ ingredients.empty_form.quantity }}
+                        </div>
+                        <div class = "ingredient_unit_form">
+                            {{ ingredients.empty_form.unit }}
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <div class = "form_desc">
+                <div class = "desc_name">
+                    Description:
+                </div>
+                <div class = "desc_content">
+                    {{ form.description }}
+                </div>
+                <div id = "save_button_form">
+                    <button type = 'submit'>Save recipe</button>
+                </div>
+            </div>
         </form>
     </div>
     <script>
