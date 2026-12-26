@@ -120,12 +120,14 @@ body
     color: #E8EFF2;
     text-align: center;
     margin: 2px;
-    width: 200px;
-    height: 25px;
+    height: 35px;
     padding: 2px;
     border: solid 2px #536575;
     border-radius: 10px;
     transition: background-color 500ms, color 500ms;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 200px;
 }
 .delete_recipe_form
 {
