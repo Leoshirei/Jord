@@ -1,18 +1,103 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en" translate = "no">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel = "stylesheet" href = "{% static 'styles/styles_details_recipe.css' %}">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
 </head>
     <body>
-        <img src = "{{ recipe.food_img.url }}" alt = "{{ recipe.name_food }}" style = "width: 200px; display: block;"><br>
-        Name: {{ recipe.name_food }}<br>
-        Description: {{ recipe.description }}<br>
-        {% for ingredient in ingredients %}
-            {{ ingredient.name_ingredient }}
-            {{ ingredient.quantity }}
-            {{ ingredient.unit }}<br>
-        {% endfor %}
-        <a href = "{% url 'list_recipe' %}"><button>Back</button></a>
+    <a href = "{% url 'logout_page' %}"><div id = "logout_user">Log Out</div></a>
+        <div id = "logo">
+            <img src = "{% static '/images/logo.png' %}" id = "logo_image">
+        </div>
+        <div id = "main_container">
+            <a href = "{% url 'add_recipe' %}">
+                <div class = "nav_button">
+                    <div class = "symbol_nav_button">
+                        <img src = "{% static '/images/plus.png' %}" alt = "Plus.png" id = "symbol_nav_button_id">
+                    </div>
+                    <div class = "desc_nav_button">
+                        Add Recipe
+                    </div>
+                </div>
+            </a>
+            <a href = "{% url 'list_recipe' %}">
+                <div class = "nav_button">
+                    <div class = "symbol_nav_button">
+                        <img src = "{% static '/images/list.png' %}" alt = "List.png" id = "symbol_nav_button_id">
+                    </div>
+                    <div class = "desc_nav_button">
+                        Show Recipes
+                    </div>
+                </div>
+            </a>
+            <a href = "{% url 'home' %}">
+                <div class = "nav_button">
+                    <div class = "symbol_nav_button">
+                        <img src = "{% static '/images/home.png' %}" alt = "Home.png" id = "symbol_nav_button_id">
+                    </div>
+                    <div class = "desc_nav_button">
+                        Go to home
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div id = "second_main_container">
+            <div id = "left_main_side">
+                <div id = "img_food_name_left">
+                    <div class = "image_preview">
+                        <img src = "{{ recipe.food_img.url }}" alt = "{{ recipe.name_food }}" style = "width: 200px; display: block; border-radius: 30px;">
+                    </div>
+                    <div class = "form_img_name">
+                        <div class = "food_title">
+                            Food name:
+                        </div>
+                        <div class = "food_content">
+                            {{ recipe.name_food }}
+                        </div>
+                    </div>
+                </div>
+                <div class = "ingredients_panel">
+                    <div class = "ingredient_title">
+                        Ingredients:
+                    </div>
+                    <div id = "ingredient_container">
+                        {% for ingredient in ingredients %}
+                            <div class="ingredient_row">
+                                <div class = "ingredient_name_form">
+                                    {{ ingredient.name_ingredient }}
+                                </div>
+                                <div class = "ingredient_quantity_form">
+                                    {{ ingredient.quantity }}
+                                </div>
+                                <div class = "ingredient_unit_form">
+                                    {{ ingredient.get_unit_display  }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class = "form_desc">
+                <div class = "desc_name">
+                    Description:
+                </div>
+                <div class = "desc_content">
+                    {{ recipe.description }}
+                </div>
+                <div id = "save_button_form">
+                    <a href = "{% url 'list_recipe' %}">
+                        <div id = "button_back">
+                            Back
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <footer>
+            © 2026 Jord · Inspired by Nordic mythology
+        </footer>
     </body>
 </html>

@@ -27,6 +27,6 @@ class Ingredients(models.Model):
     recipe = models.ForeignKey(Recipe, on_delete = models.CASCADE, related_name = "ingredients")
     name_ingredient = models.CharField(max_length = 50)
     quantity = models.FloatField()
-    unit = models.CharField(max_length = 10, choices = UNITS, default = "g")
+    unit = models.CharField(max_length = 20, choices = UNITS, default = "g")
     def __str__(self):
         return self.name_ingredient
