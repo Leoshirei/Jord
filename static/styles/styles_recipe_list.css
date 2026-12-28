@@ -107,6 +107,7 @@ body
     display: flex;
     border-radius: 20px;
     width: 200px;
+    height: 200px;
     align-items: center;
     justify-content: center;
 }
@@ -230,7 +231,7 @@ footer
     {
         width: 100%;
         max-width: 200px;
-        height: 200px;
+        max-height: 200px;
         object-fit: cover;
         object-position: center;
         border-radius: 20px;
