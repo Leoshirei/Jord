@@ -58,21 +58,17 @@
 
                 <div id="img_food_name_left">
 
-                    <div class="image_preview">
-                        {% if recipe.food_img %}
+                    <div class="image_preview" style="width: 200px;height: 200px;overflow: hidden; border-radius: 20px;">
+                        {% if form.instance.food_img %}
                             <img
                                 id="image_preview"
-                                src="{{ recipe.food_img.url }}"
-                                alt="Recipe image"
-                                style="width:200px; display:block; border-radius:30px;"
-                            >
+                                src="{{ form.instance.food_img.url }}"
+                                style="width: 100%; height: 100%; object-fit: cover;  border-radius: 20px;">
                         {% else %}
                             <img
                                 id="image_preview"
                                 src=""
-                                alt="Recipe image"
-                                style="width:200px; display:none; border-radius:30px;"
-                            >
+                                alt="Recipe image">
                         {% endif %}
                     </div>
 

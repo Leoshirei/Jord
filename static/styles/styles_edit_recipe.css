@@ -88,11 +88,20 @@ body
 }
 .image_preview
 {
-    border-radius: 30px;
     width: 200px;
     height: 200px;
-    margin: 10px;
-    padding: 5px;
+    flex: 0 0 200px;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+#image_preview
+{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 .form_img_name
 {
@@ -303,6 +312,7 @@ footer
     font-size: 14px;
     padding: 20px;
 }
+
 @media (max-width: 768px)
 {
     #main_container {
@@ -315,13 +325,12 @@ footer
     #main_container a {
         min-width: 0;
     }
-    .nav_button {
+    .nav_button
+    {
         width: 100%;
-        height: 90px;
-        margin: 0;
-        padding: 10px;
+        height: 150px;
         box-sizing: border-box;
-        font-size: 22px;
+        margin: 0;
     }
     #second_main_container form
     {
@@ -341,7 +350,7 @@ footer
         display: flex;
         flex-direction: column;
     }
-    .image_preview, .form_img_name, .ingredients_panel
+    .form_img_name, .ingredients_panel
     {
         width: 100%;
         display: flex;
@@ -350,6 +359,16 @@ footer
         box-sizing: border-box;
         margin: 10px 0;
         padding: 10px;
+    }
+    .image_preview
+    {
+        width: min(100%, 250px);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        flex: 0 0 auto;
+        align-self: center;
+        margin: 10px;
+        justify-content: center;
     }
     .food_title, .image_content
     {
