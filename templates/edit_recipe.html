@@ -1,54 +1,202 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en" translate = "no">
+<html lang="en" translate="no">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel="stylesheet" href="{% static 'styles/styles_add_recipe.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-    <body>
-     <form method = 'POST' enctype = 'multipart/form-data'>
-        {% csrf_token %}
-        {% if form.instance.food_img %}
-        <img id="image_preview" src="{{ form.instance.food_img.url }}" style="width: 200px; display: block;">
-        {% else %}
-            <img id="image_preview" src="" style="width: 200px; display: none;">
-        {% endif %}
-        {{ form.as_p }}
-        <h2>Składniki</h2>
-        {{ ingredients.management_form }}
-        <div id = "ingredient_container">
-        {% for ingredient in ingredients %}
-            {% for hidden in ingredient.hidden_fields %}
-                {{ hidden }}
-        {% endfor %}
-            {{ ingredient.name_ingredient }}
-            {{ ingredient.quantity }}
-            {{ ingredient.unit }}<br>
-        {% endfor %}
-        </div>
-        <button type = 'button' id = 'add_ingredient'>+ Dodaj składnik</button>
-        <button type = 'submit'>Zapisz przepis</button>
 
-        <template id = 'empty_ingredients'>
-            <div class = 'ingredient_row'>
-                {{ ingredients.empty_form.name_ingredient }}
-                {{ ingredients.empty_form.quantity }}
-                {{ ingredients.empty_form.unit }}
+<body>
+
+    <a href="{% url 'logout_page' %}">
+        <div id="logout_user">Log Out</div>
+    </a>
+
+    <div id="logo">
+        <img src="{% static 'images/logo.png' %}" id="logo_image">
+    </div>
+
+    <div id="main_container">
+
+        <a href="{% url 'add_recipe' %}">
+            <div class="nav_button">
+                <div class="symbol_nav_button">
+                    <img src="{% static 'images/plus.png' %}" id="symbol_nav_button_id">
+                </div>
+                <div class="desc_nav_button">Add Recipe</div>
             </div>
-        </template>
-    </form>
+        </a>
+
+        <a href="{% url 'list_recipe' %}">
+            <div class="nav_button">
+                <div class="symbol_nav_button">
+                    <img src="{% static 'images/list.png' %}" id="symbol_nav_button_id">
+                </div>
+                <div class="desc_nav_button">Show Recipes</div>
+            </div>
+        </a>
+
+        <a href="{% url 'home' %}">
+            <div class="nav_button">
+                <div class="symbol_nav_button">
+                    <img src="{% static 'images/home.png' %}" id="symbol_nav_button_id">
+                </div>
+                <div class="desc_nav_button">Go to home</div>
+            </div>
+        </a>
+
+    </div>
+
+    <div id="second_main_container">
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div id="left_main_side">
+
+                <div id="img_food_name_left">
+
+                    <div class="image_preview">
+                        {% if recipe.food_img %}
+                            <img
+                                id="image_preview"
+                                src="{{ recipe.food_img.url }}"
+                                alt="Recipe image"
+                                style="width:200px; display:block; border-radius:30px;"
+                            >
+                        {% else %}
+                            <img
+                                id="image_preview"
+                                src=""
+                                alt="Recipe image"
+                                style="width:200px; display:none; border-radius:30px;"
+                            >
+                        {% endif %}
+                    </div>
+
+                    <div class="form_img_name">
+
+                        <div class="food_title">
+                            Food name:
+                        </div>
+
+                        <div class="food_content">
+                            {{ form.name_food }}
+                        </div>
+
+                        <div class="image_content">
+                            <label for="{{ form.food_img.id_for_label }}" class="custom_upload">
+                                Add Image
+                            </label>
+                            {{ form.food_img }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="ingredients_panel">
+
+                    <div class="ingredient_title">
+                        Ingredients:
+                    </div>
+
+                    {{ ingredients.management_form }}
+
+                    <div id="ingredient_container">
+
+                        {% for ingredient in ingredients %}
+                            <div class="ingredient_row">
+
+                                {% for hidden in ingredient.hidden_fields %}
+                                    {{ hidden }}
+                                {% endfor %}
+
+                                <div class="ingredient_name_form">
+                                    {{ ingredient.name_ingredient }}
+                                </div>
+
+                                <div class="ingredient_quantity_form">
+                                    {{ ingredient.quantity }}
+                                </div>
+
+                                <div class="ingredient_unit_form">
+                                    {{ ingredient.unit }}
+                                </div>
+
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                    <button type="button" id="add_ingredient">
+                        <div class="plus_img_form">
+                            <img src="{% static 'images/plus.png' %}" style="width: 20px; margin-top: 5px; margin-right: 5px;">
+                        </div>
+                        <div class="add_text_form">
+                            Add ingredient
+                        </div>
+                    </button>
+
+                </div>
+
+                <template id="empty_ingredients">
+                    <div class="ingredient_row">
+
+                        <div class="ingredient_name_form">
+                            {{ ingredients.empty_form.name_ingredient }}
+                        </div>
+
+                        <div class="ingredient_quantity_form">
+                            {{ ingredients.empty_form.quantity }}
+                        </div>
+
+                        <div class="ingredient_unit_form">
+                            {{ ingredients.empty_form.unit }}
+                        </div>
+
+                    </div>
+                </template>
+
+            </div>
+
+            <div class="form_desc">
+
+                <div class="desc_name">
+                    Description:
+                </div>
+
+                <div class="desc_content">
+                    {{ form.description }}
+                </div>
+
+                <div id="save_button_form">
+                    <button type="submit">Save changes</button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <footer>
+        © 2026 Jord · Inspired by Nordic mythology
+    </footer>
+
     <script>
+
         const button = document.getElementById('add_ingredient');
         const container = document.getElementById('ingredient_container');
         const template = document.getElementById('empty_ingredients');
         const totalForms = document.getElementById('id_ingredients-TOTAL_FORMS');
 
-        const imageInput = document.getElementById('id_food_img');
+        const imageInput = document.getElementById('{{ form.food_img.id_for_label }}');
         const imagePreview = document.getElementById('image_preview');
 
-        console.log(imageInput);
-        console.log(imagePreview);
-
-        // Podgląd zdjęcia
+        // Image preview
         imageInput.addEventListener('change', function() {
 
             const file = this.files[0];
@@ -60,18 +208,19 @@
 
         });
 
-        // Dodawanie składników
+        // Add ingredients
         button.addEventListener('click', function() {
 
             let index = parseInt(totalForms.value);
             let html = template.innerHTML.replace(/__prefix__/g, index);
 
-            console.log(html);
-
             container.insertAdjacentHTML('beforeend', html);
+
             totalForms.value = index + 1;
 
         });
+
     </script>
-    </body>
+
+</body>
 </html>
