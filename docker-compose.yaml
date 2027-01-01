@@ -1,0 +1,17 @@
+services:
+  web:
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+  db:
+    image: postgres:15.20
+    env_file:
+      - .env
+    volumes:
+      - jord-data:/var/lib/postgresql/data
+volumes:
+  jord-data:
